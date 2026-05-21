@@ -1,0 +1,19 @@
+{
+  "name": "beeceptor",
+  "displayName": "Beeceptor",
+  "version": "1.0.0",
+  "description": "Mock, inspect, and test HTTP APIs from Claude Code through Beeceptor MCP.",
+  "author": {
+    "name": "Beeceptor"
+  },
+  "homepage": "https://beeceptor.com/docs/mcp-agentic-mode/",
+  "license": "Apache-2.0",
+  "keywords": [
+    "beeceptor",
+    "mcp",
+    "api-mocking",
+    "http-testing",
+    "webhooks"
+  ],
+  "mcpServers": "./.mcp.json"
+}

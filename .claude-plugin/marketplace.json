@@ -1,0 +1,36 @@
+{
+  "name": "beeceptor-plugins",
+  "owner": {
+    "name": "Beeceptor"
+  },
+  "plugins": [
+    {
+      "name": "beeceptor",
+      "displayName": "Beeceptor",
+      "description": "Mock, inspect, and test HTTP APIs from Claude Code through Beeceptor MCP.",
+      "source": "./",
+      "version": "1.0.0",
+      "author": {
+        "name": "Beeceptor"
+      },
+      "homepage": "https://beeceptor.com/docs/mcp-agentic-mode/",
+      "license": "Apache-2.0",
+      "keywords": [
+        "beeceptor",
+        "mcp",
+        "api-mocking",
+        "http-testing",
+        "webhooks"
+      ],
+      "category": "developer-tools",
+      "tags": [
+        "mcp",
+        "mock-api",
+        "request-inspection",
+        "webhooks"
+      ],
+      "strict": true
+    }
+  ]
+}
+

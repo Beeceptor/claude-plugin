@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "beeceptor": {
+      "type": "http",
+      "url": "https://mcp.beeceptor.com/mcp"
+    }
+  }
+}
