@@ -1,69 +1,34 @@
-# Beeceptor Claude Plugin
+# Beeceptor for Claude
 
-Mock, inspect, and test HTTP APIs from Claude Code without leaving your editor.
+Create mock APIs, simulate failures, and inspect webhook traffic with Beeceptor.
 
-This repository contains the Beeceptor Claude plugin source for
-[Beeceptor](https://beeceptor.com). It bundles the Beeceptor MCP connection plus
-Claude-native skills, commands, and agents for:
+Build a test version of an API from sample JSON or API documentation. Configure mock rules for success, error, and latency scenarios, and inspect requests received by your Beeceptor endpoint. Available operations depend on your account permissions and endpoint plan.
 
-- Creating mock APIs from natural-language descriptions
-- Inspecting live request history for debugging
-- Configuring CRUD routes, weighted failures, latency, and stateful flows
+## Connect your account
 
-## What is included
+This plugin bundles the Beeceptor MCP connector (`https://mcp.beeceptor.com/mcp`). After installing, choose **Connect**, sign in to the Beeceptor account you intend to use, and approve access. Ask "Which Beeceptor account am I using?" to check the connected profile before changing an endpoint.
 
-| Component | Path | Purpose |
-|-----------|------|---------|
-| Plugin manifest | `.claude-plugin/plugin.json` | Claude plugin metadata and namespace |
-| Marketplace manifest | `.claude-plugin/marketplace.json` | Marketplace metadata kept with the plugin source |
-| MCP config | `.mcp.json` | Connects Claude to Beeceptor over HTTP MCP |
-| Skills | `skills/` | Reusable Beeceptor workflows Claude can invoke automatically |
-| Commands | `commands/` | Manual one-shot workflows for common tasks |
-| Agents | `agents/` | Specialized helpers for full mock setup and chaos testing |
+Prefer manual setup? In Claude's connector settings, add a custom connector with the same URL, or in Claude Code run:
 
-## MCP transport
-
-The plugin uses:
-
-```json
-{
-  "mcpServers": {
-    "beeceptor": {
-      "type": "http",
-      "url": "https://mcp.beeceptor.com/mcp"
-    }
-  }
-}
+```
+claude mcp add --transport http beeceptor https://mcp.beeceptor.com/mcp
 ```
 
-This points directly at the Beeceptor production MCP endpoint.
+## Try a mock request
 
-## Included workflows
+> Create a new free Beeceptor endpoint. Configure GET /inventory to return HTTP 200 with the JSON body {"available":true}. Give me the URL and a curl command to verify it.
 
-### Skills
+Send the GET request to the returned URL. Expect HTTP 200 and the JSON body you specified. To test a failure, ask Claude to add a separate GET /limited rule that returns HTTP 429.
 
-- `mock-api-designer`: turn route specs into live Beeceptor rules
-- `request-inspector`: inspect and summarize captured traffic
+## What's included
 
-### Commands
+| Component | Purpose |
+|---|---|
+| `mock-api` skill | Build mock APIs, persistent CRUD resources, and stateful test flows |
+| `inspect-webhooks` skill | Catch-all receivers and request inspection |
 
-- `create-crud-mock`: scaffold a REST resource quickly
-- `inspect-recent-requests`: review the latest calls hitting an endpoint
+## What Claude can do
 
-### Agents
+Claude can read the connected account profile, list accessible endpoints, inspect rules and settings, and retrieve captured request data when the plan permits. It can also create endpoints, add or reorder mock rules, update settings and state, or delete rules and request history. Specify the endpoint name when asking Claude to change an existing service.
 
-- `api-mock-setup`: build an end-to-end mock API from a description
-- `chaos-tester`: add weighted failures, delays, and retry scenarios
-
-## Beeceptor MCP capabilities exposed
-
-The plugin is designed around the current Beeceptor MCP implementation:
-
-- Endpoint selection and provisioning
-- Rule CRUD, reorder, bulk replace, weighted rules, callouts, and CRUD routes
-- Request history inspection and cleanup
-- Stateful mocking helpers and state data management
-- Endpoint settings management
-- Template syntax reference for Handlebars and Faker helpers
-
- 
+[Website](https://beeceptor.com/) · [Support](https://app.beeceptor.com/contact) · [Privacy policy](https://beeceptor.com/pages/privacy/)

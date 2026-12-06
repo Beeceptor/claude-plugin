@@ -7,20 +7,21 @@
     {
       "name": "beeceptor",
       "displayName": "Beeceptor",
-      "description": "Mock, inspect, and test HTTP APIs from Claude Code through Beeceptor MCP.",
+      "description": "Create working virtual services from specifications, reference documentation, PDFs, links, or plain-language requirements. Use Beeceptor for service virtualization: build virtual sandboxes, model stateful behavior, simulate failures and latency, and mock dependencies for development, testing, and sandbox integrations. Create catch-all endpoints to receive and inspect webhook events.",
       "source": "./",
       "version": "1.0.0",
       "author": {
         "name": "Beeceptor"
       },
-      "homepage": "https://beeceptor.com/docs/mcp-agentic-mode/",
+      "homepage": "https://beeceptor.com/",
       "license": "Apache-2.0",
       "keywords": [
-        "beeceptor",
-        "mcp",
-        "api-mocking",
-        "http-testing",
-        "webhooks"
+        "mock-api",
+        "service-virtualization",
+        "webhooks",
+        "testing",
+        "virtual-services",
+        "openAPI"
       ],
       "category": "developer-tools",
       "tags": [
@@ -33,4 +34,3 @@
     }
   ]
 }
-
